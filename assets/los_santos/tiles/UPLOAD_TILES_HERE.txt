@@ -1,0 +1,1 @@
+Upload the 64 GLB tiles from batches 02-05 into this folder.

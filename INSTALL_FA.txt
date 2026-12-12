@@ -1,0 +1,24 @@
+راهنمای نصب CITY DRIVE — نقشه Los Santos
+======================================
+
+این بسته را روی مخزن فعلی GitHub آپلود کن؛ لازم نیست کل مخزن را پاک کنی.
+
+1) ZIP را روی دستگاهت Extract کن.
+2) فایل game.js را در ریشه مخزن جایگزین game.js قبلی کن.
+3) فایل index.html را در ریشه مخزن جایگزین index.html قبلی کن.
+4) پوشه assets/los_santos را درون پوشه assets فعلی مخزن کپی/آپلود کن.
+   مسیر نهایی باید این باشد:
+   assets/los_santos/map-manifest.json
+   assets/los_santos/heightmap.bin
+   assets/los_santos/tiles/ls_x0_z0.glb تا ls_x7_z7.glb
+5) فایل قبلی ماشین را نگه دار:
+   assets/2000s-sport-compact-car.glb
+6) styles.css و favicon.svg و README.md را تغییر نده.
+7) Commit changes بزن و بعد سایت را با Ctrl + Shift + R تازه‌سازی کن.
+
+نکته‌ها:
+- فایل اصلی 208 مگابایتی GLB را آپلود نکن؛ دیگر به آن نیاز نیست.
+- 64 فایل tile همگی زیر 7 مگابایت هستند و از محدودیت 100 مگابایتی هر فایل GitHub کمترند.
+- فقط Los Santos در این مدل است؛ کل ایالت San Andreas شامل San Fierro و Las Venturas نیست.
+- نقشه به‌صورت 8x8 بارگذاری هوشمند می‌شود؛ همه فایل‌ها در شروع دانلود نمی‌شوند.
+- اگر سایت خطا داد، متن دقیق خطا و مسیر فایل گمشده را بفرست.
