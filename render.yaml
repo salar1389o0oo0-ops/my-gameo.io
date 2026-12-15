@@ -1,9 +1,0 @@
-services:
-  - type: web
-    name: city-drive-multiplayer
-    runtime: node
-    rootDir: server
-    plan: free
-    buildCommand: npm install
-    startCommand: npm start
-    healthCheckPath: /health
