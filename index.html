@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d16" />
+  <meta name="description" content="CITY DRIVE — نسخه‌ی ارتقایافته‌ی جهان‌باز سه‌بعدی برای مرورگر" />
+  <title>CITY DRIVE — Open World Alpha 1.3.5</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css?v=1.3.5-capsule-controls-police-ai" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game-canvas" aria-label="محیط سه‌بعدی بازی"></canvas>
+
+    <div id="loading" class="loading-screen">
+      <div class="loader-mark">CD</div>
+      <div class="loading-title">CITY DRIVE</div>
+      <div class="loading-track"><span></span></div>
+      <div id="loading-copy" class="loading-copy">در حال بررسی موتور سه‌بعدی و آماده‌سازی محیط بازی...</div>
+    </div>
+
+    <section id="start-screen" class="screen visible">
+      <div class="start-backdrop"></div>
+      <div class="start-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> OPEN WORLD PROJECT · ALPHA 1.3.5</div>
+        <h1>CITY<span>DRIVE</span></h1>
+        <p class="start-lead">شهر زنده منتظر توست.</p>
+        <p class="start-description">در خیابان‌های شهری رانندگی کن؛ از ترافیک سبقت بگیر، با رقیب مسابقه بده و با F تعقیب پلیس را شروع کن. برای تعمیر خودرو به نشان سبز R روی نقشه برو و پس از توقف E را بزن.</p>
+        <div class="phase-strip" aria-label="چهار فاز ارتقا">
+          <span>فاز ۱ · چمن و زمین PBR</span>
+          <span>فاز ۲ · درخت و پوشش گیاهی</span>
+          <span>فاز ۳ · آسمان HDR و نور</span>
+          <span>فاز ۴ · HUD و آماده‌سازی انتشار</span>
+        </div>
+        <div class="garage-heading">
+          <span class="garage-kicker">SHOWROOM · ROTATING DISPLAY</span>
+          <strong id="selected-vehicle-name">کوپه ۲۰۰۰</strong>
+          <small>خودروی دلخواهت را انتخاب کن؛ مدل روی سکوی ۳۶۰ درجه می‌چرخد.</small>
+        </div>
+        <div class="vehicle-picker" id="vehicle-picker" aria-label="انتخاب خودروی بازیکن">
+          <button type="button" class="vehicle-option active" data-vehicle="compact" aria-pressed="true" aria-current="true">
+            <span class="vehicle-option-icon sport-icon">00</span><span><strong>کوپه ۲۰۰۰</strong><small>2000s SPORT COMPACT</small></span><span class="vehicle-check">✓</span>
+          </button>
+          <button type="button" class="vehicle-option" data-vehicle="sedan" aria-pressed="false">
+            <span class="vehicle-option-icon pride-icon">SD</span><span><strong>سدان اسپرت</strong><small>SPORT SEDAN</small></span><span class="vehicle-check">✓</span>
+          </button>
+          <button type="button" class="vehicle-option" data-vehicle="sports" aria-pressed="false">
+            <span class="vehicle-option-icon sport-icon">GT</span><span><strong>کوپه اسپرت</strong><small>SPORTS COUPE</small></span><span class="vehicle-check">✓</span>
+          </button>
+          <button type="button" class="vehicle-option" data-vehicle="race" aria-pressed="false">
+            <span class="vehicle-option-icon race-icon">RC</span><span><strong>مسابقه‌ای</strong><small>RACE CAR</small></span><span class="vehicle-check">✓</span>
+          </button>
+          <button type="button" class="vehicle-option" data-vehicle="rally" aria-pressed="false">
+            <span class="vehicle-option-icon rally-icon">RX</span><span><strong>رالی اسپرت</strong><small>RALLY CAR</small></span><span class="vehicle-check">✓</span>
+          </button>
+        </div>
+        <div class="garage-hint"><span class="garage-live-dot"></span> همهٔ خودروها قابل رانندگی هستند · اتوبوس فقط در ترافیک شهر دیده می‌شود</div>
+        <button id="start-button" class="primary-button">شروع رانندگی <span>←</span></button>
+        <button id="online-start-button" class="online-start-button" type="button">🌐 ساخت اتاق آنلاین / ورود به اتاق</button>
+        <div class="start-footnote">نسخه آزمایشی · رانندگی آزاد · بازی آنلاین با اتاق خصوصی</div>
+      </div>
+      <div class="start-bottom"><span>CITY GARAGE BUILD 012.1</span><span>DESIGNED FOR WEB</span></div>
+    </section>
+
+    <section id="pause-screen" class="screen">
+      <div class="pause-card">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> GAME PAUSED</div>
+        <h2>توقف بازی</h2>
+        <p>برای ادامه‌ی گشت‌وگذار آماده‌ای؟</p>
+        <button id="resume-button" class="primary-button">ادامه بازی <span>←</span></button>
+        <button id="restart-button" class="ghost-button">بازگشت به نقطه شروع</button>
+      </div>
+    </section>
+
+    <section id="game-over-screen" class="game-over-screen" aria-live="assertive" aria-modal="true" role="dialog" aria-labelledby="game-over-title">
+      <div class="game-over-card" data-outcome="crash">
+        <div class="game-over-emblem" id="game-over-emblem">!</div>
+        <div class="game-over-kicker" id="game-over-kicker">VEHICLE DESTROYED</div>
+        <h2 id="game-over-title">تصادف کردید!</h2>
+        <p id="game-over-description">ضربهٔ شدید خودرو را از کار انداخت. برای تلاش دوباره شروع مجدد را بزن.</p>
+        <div class="game-over-summary">
+          <span>سلامت خودرو</span>
+          <strong>0 <small>/ 100 HP</small></strong>
+        </div>
+        <button id="game-over-restart" class="primary-button" type="button">شروع مجدد بازی <span>↻</span></button>
+        <div class="game-over-footnote">CITY DRIVE · تلاش دوباره همیشه ممکن است</div>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-brand"><span class="brand-symbol">CD</span><span>CITY DRIVE <small>ALPHA 1.3.5 · <span id="vehicle-name">2000s SPORT COMPACT</span></small></span></div>
+      <div class="hud-top-right">
+        <div id="mode-status" class="status-pill"><span class="status-dot"></span><span id="mode-status-label">CITY TRAFFIC</span></div>
+        <div id="wanted-panel" class="wanted-panel" data-wanted="0" aria-live="polite" aria-label="سطح تحت تعقیب">
+          <span class="wanted-caption">WANTED LEVEL</span>
+          <strong id="wanted-stars" class="wanted-stars" aria-label="۰ از ۵ ستاره">☆☆☆☆☆</strong>
+          <small id="wanted-level" class="wanted-level">CLEAN</small>
+        </div>
+        <button id="race-open-button" class="race-open-button" type="button" aria-haspopup="dialog" aria-controls="race-menu">🏁 مسابقات</button>
+        <button id="online-open-button" class="online-open-button" type="button" aria-haspopup="dialog" aria-controls="multiplayer-menu">🌐 آنلاین</button>
+        <button id="chase-button" class="chase-button" type="button" aria-pressed="false">جلب توجه پلیس · F</button>
+        <button id="camera-button" class="icon-button" title="تغییر زاویه دوربین" aria-label="تغییر زاویه دوربین">◉</button>
+        <button id="pause-button" class="icon-button" title="توقف بازی" aria-label="توقف بازی">Ⅱ</button>
+      </div>
+      <div id="health-panel" class="health-panel" data-health-state="healthy" role="group" aria-label="سلامت خودرو">
+        <div class="health-panel-head">
+          <span class="health-title">سلامت خودرو <small>VEHICLE HP</small></span>
+          <strong id="health-value">100%</strong>
+        </div>
+        <div id="health-progress" class="health-track" role="progressbar" aria-label="سلامت خودرو" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <span id="health-fill"></span>
+        </div>
+        <div class="health-panel-foot">
+          <span id="health-status">بدنه سالم</span>
+          <span id="health-points">100 / 100 HP</span>
+        </div>
+      </div>
+      <div id="repair-prompt" class="repair-prompt" aria-live="polite" aria-label="تعمیرگاه خودرو">
+        <div class="repair-prompt-copy">
+          <span class="repair-prompt-kicker">AUTO SERVICE · CITY REPAIR</span>
+          <strong>تعمیرگاه خودرو</strong>
+          <small id="repair-uses-remaining">تعمیر رایگان باقی‌مانده: ۳ از ۳</small>
+          <small id="repair-prompt-hint">برای تعمیر، خودرو را متوقف کن.</small>
+        </div>
+        <button id="repair-use-button" type="button"><kbd>E</kbd><span>تعمیر کامل خودرو</span></button>
+      </div>
+      <div class="speed-panel">
+        <div class="speed-number"><span id="speed-value">000</span><small>KM/H</small></div>
+        <div class="speed-caption">سرعت لحظه‌ای</div>
+      </div>
+      <div class="desktop-action-controls" aria-label="کنترل‌های تقویت و ترمز دستی">
+        <div class="desktop-capsule-wrap">
+          <div class="desktop-capsule-meter" role="meter" aria-label="شارژ کپسول تقویت موتور" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span data-nitro-fill></span></div>
+          <button data-control="nitro" class="desktop-capsule-button" type="button" aria-label="فعال‌کردن کپسول تقویت موتور" title="برای استفاده نگه دار">
+            <svg class="nitro-bottle-illustration" viewBox="0 0 84 124" aria-hidden="true">
+              <defs>
+                <linearGradient id="bottleMetal" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#39728e"/><stop offset=".22" stop-color="#b9e8f3"/><stop offset=".48" stop-color="#4ca5c5"/><stop offset=".76" stop-color="#d7f4fb"/><stop offset="1" stop-color="#22536e"/></linearGradient>
+                <linearGradient id="bottleCap" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eef7f9"/><stop offset="1" stop-color="#527184"/></linearGradient>
+              </defs>
+              <path d="M34 14h16v13H34z" fill="url(#bottleCap)" stroke="#d7e8ee" stroke-width="1.5"/>
+              <path d="M29 10h26v7H29z" rx="2" fill="#d5e5e9" stroke="#536c7d" stroke-width="1.5"/>
+              <path d="M22 35q0-9 9-9h22q9 0 9 9v65q0 11-11 11H33q-11 0-11-11z" fill="url(#bottleMetal)" stroke="#d9f6fc" stroke-width="2"/>
+              <path d="M25 42h34v10H25z" fill="#17374a" opacity=".8"/>
+              <path d="M25 88h34v7H25z" fill="#17374a" opacity=".7"/>
+              <path d="M31 34v65" stroke="#fff" stroke-width="2" opacity=".34"/>
+              <text x="42" y="72" text-anchor="middle" font-size="13" font-weight="900" fill="#092338">N₂O</text>
+              <path d="M42 3v7m-8-4h16" stroke="#eaf8fb" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="capsule-button-caption">کپسول تقویت</span>
+          </button>
+          <span class="desktop-key-hint">SHIFT</span>
+        </div>
+        <button data-control="handbrake" class="desktop-handbrake-button" type="button" aria-label="کشیدن ترمز دستی" title="ترمز دستی · SPACE">
+          <span class="handbrake-console" aria-hidden="true"></span>
+          <span class="handbrake-lever-graphic" aria-hidden="true"><i></i></span>
+          <small>SPACE</small>
+        </button>
+      </div>
+      <div class="minimap-frame"><canvas id="minimap" width="180" height="180"></canvas><span class="map-label">CITY MAP</span></div>
+      <div class="hud-bottom-left"><span class="key-hint">W A S D</span><span>رانندگی</span><span class="hint-separator"></span><span class="key-hint">SHIFT</span><span>کپسول تقویت</span><span class="hint-separator"></span><span class="key-hint">SPACE</span><span>ترمز دستی</span><span class="hint-separator"></span><span class="key-hint">C</span><span>دوربین</span><span class="hint-separator"></span><span class="key-hint">F</span><span>تعقیب پلیس</span><span class="hint-separator"></span><span class="key-hint">H</span><span>بوق</span></div>
+      <div id="toast" class="toast"></div>
+      <section id="race-hud" class="race-hud" aria-live="polite" hidden>
+        <div class="race-hud-head"><span id="race-hud-name">CITY GRAND PRIX</span><strong id="race-hud-time">00:00.00</strong></div>
+        <div class="race-hud-track"><span id="race-hud-progress"></span></div>
+        <div class="race-hud-foot"><span id="race-hud-checkpoint">نقطهٔ بازرسی ۱ از ۸</span><strong id="race-hud-objective">مسیر را کامل کن</strong></div>
+      </section>
+    </div>
+
+    <div id="touch-controls" class="touch-controls hidden" aria-label="کنترل لمسی موبایل">
+      <div class="touch-utility-controls" aria-label="کپسول تقویت و ترمز دستی">
+        <div class="touch-nitro-meter" role="meter" aria-label="شارژ کپسول تقویت موتور" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <span id="touch-nitro-fill" data-nitro-fill></span>
+        </div>
+        <button data-control="nitro" class="touch-nitro" type="button" aria-label="فعال‌کردن کپسول تقویت موتور" title="برای استفاده نگه دار">
+          <svg class="nitro-bottle-illustration" viewBox="0 0 84 124" aria-hidden="true">
+            <defs><linearGradient id="touchBottleMetal" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#39728e"/><stop offset=".22" stop-color="#b9e8f3"/><stop offset=".48" stop-color="#4ca5c5"/><stop offset=".76" stop-color="#d7f4fb"/><stop offset="1" stop-color="#22536e"/></linearGradient></defs>
+            <path d="M34 14h16v13H34z" fill="#a9c1cb" stroke="#eaf8fb" stroke-width="1.5"/><path d="M29 10h26v7H29z" fill="#d5e5e9" stroke="#536c7d" stroke-width="1.5"/>
+            <path d="M22 35q0-9 9-9h22q9 0 9 9v65q0 11-11 11H33q-11 0-11-11z" fill="url(#touchBottleMetal)" stroke="#d9f6fc" stroke-width="2"/>
+            <path d="M25 42h34v10H25z" fill="#17374a" opacity=".8"/><path d="M31 34v65" stroke="#fff" stroke-width="2" opacity=".34"/>
+            <text x="42" y="72" text-anchor="middle" font-size="13" font-weight="900" fill="#092338">N₂O</text><path d="M42 3v7m-8-4h16" stroke="#eaf8fb" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button data-control="handbrake" class="touch-handbrake" type="button" aria-label="کشیدن ترمز دستی و دریفت">
+          <span class="handbrake-console" aria-hidden="true"></span><span class="handbrake-lever-graphic" aria-hidden="true"><i></i></span><small>ترمز دستی</small>
+        </button>
+      </div>
+
+      <div id="touch-joystick" class="touch-joystick" role="group" aria-label="جوی‌استیک رانندگی؛ بالا گاز، پایین ترمز و دنده عقب، چپ و راست فرمان">
+        <div class="touch-joystick-ring">
+          <span class="joystick-direction joystick-up">▲</span>
+          <span class="joystick-direction joystick-down">▼</span>
+          <span class="joystick-direction joystick-left">◀</span>
+          <span class="joystick-direction joystick-right">▶</span>
+          <div id="touch-joystick-knob" class="touch-joystick-knob"><span></span></div>
+        </div>
+        <div class="touch-joystick-caption">رانندگی</div>
+      </div>
+    </div>
+
+    <div id="race-countdown" class="race-countdown" aria-live="assertive" hidden>۳</div>
+
+    <section id="race-menu" class="race-menu" role="dialog" aria-modal="true" aria-labelledby="race-menu-title" aria-hidden="true">
+      <div class="race-menu-panel">
+        <div class="race-menu-head">
+          <div>
+            <span class="race-menu-kicker">CITY DRIVE · RACE CLUB</span>
+            <h2 id="race-menu-title">مسابقات شهر</h2>
+            <p>مسیرت را انتخاب کن، از گیت‌ها عبور کن و رکورد خودت را بشکن.</p>
+          </div>
+          <button id="close-race-menu" class="race-close-button" type="button" aria-label="بستن مسابقات">×</button>
+        </div>
+        <div class="race-card-grid">
+          <button class="race-card race-card-city" type="button" data-race="city">
+            <span class="race-card-art"><i>01</i><b>CITY GRAND PRIX</b><em>🏁</em></span>
+            <span class="race-card-copy"><small>مدار مرکزی شهر · یک دور</small><strong>گرندپری خیابانی</strong><span>۸ نقطهٔ بازرسی · ثبت بهترین زمان</span><span class="race-card-record" id="race-best-city">بهترین زمان: هنوز ثبت نشده</span></span>
+            <span class="race-card-cta">شروع مسابقه <b>←</b></span>
+          </button>
+          <button class="race-card race-card-highway" type="button" data-race="highway">
+            <span class="race-card-art"><i>02</i><b>HIGHWAY SPRINT</b><em>⚡</em></span>
+            <span class="race-card-copy"><small>آزادراه محیطی · مسیر سرعت</small><strong>شتاب بزرگراه</strong><span>۶ نقطهٔ بازرسی · مسیر یک‌طرفه</span><span class="race-card-record" id="race-best-highway">بهترین زمان: هنوز ثبت نشده</span></span>
+            <span class="race-card-cta">شروع مسابقه <b>←</b></span>
+          </button>
+          <button class="race-card race-card-drift" type="button" data-race="drift">
+            <span class="race-card-art"><i>03</i><b>DRIFT CHALLENGE</b><em>〰</em></span>
+            <span class="race-card-copy"><small>مدار مرکزی شهر · امتیازمحور</small><strong>چالش دریفت</strong><span>۸ نقطهٔ بازرسی · هدف ۲۲۰۰ امتیاز</span><span class="race-card-record" id="race-best-drift">بهترین امتیاز: هنوز ثبت نشده</span></span>
+            <span class="race-card-cta">شروع مسابقه <b>←</b></span>
+          </button>
+        </div>
+        <div class="race-menu-foot"><span><b>W A S D</b> رانندگی</span><span><b>SPACE</b> ترمز دستی و دریفت</span><span>رکوردها روی همین دستگاه ذخیره می‌شوند.</span></div>
+      </div>
+    </section>
+
+    <section id="race-result" class="race-result" role="dialog" aria-modal="true" aria-labelledby="race-result-title" aria-hidden="true">
+      <div class="race-result-panel">
+        <div class="race-result-medal">🏆</div>
+        <span class="race-result-kicker">RACE CLUB · RESULTS</span>
+        <h2 id="race-result-title">مسابقه را تمام کردی!</h2>
+        <p id="race-result-description">عملکردت ثبت شد.</p>
+        <div class="race-result-stats">
+          <div><small>زمان نهایی</small><strong id="race-result-time">00:00.00</strong></div>
+          <div><small id="race-result-score-label">وضعیت</small><strong id="race-result-score">۱ / ۸</strong></div>
+        </div>
+        <div id="race-result-record" class="race-result-record">رکورد مسابقه</div>
+        <button id="race-retry-button" class="primary-button" type="button">مسابقه دوباره <span>↻</span></button>
+        <button id="race-result-menu-button" class="ghost-button" type="button">انتخاب مسابقهٔ دیگر</button>
+        <button id="race-exit-button" class="race-exit-button" type="button">بازگشت به رانندگی آزاد</button>
+      </div>
+    </section>
+
+    <section id="multiplayer-menu" class="multiplayer-menu" role="dialog" aria-modal="true" aria-labelledby="multiplayer-title" aria-hidden="true">
+      <div class="multiplayer-panel">
+        <header class="multiplayer-header">
+          <div>
+            <span class="multiplayer-kicker">CITY DRIVE · ONLINE ROOMS</span>
+            <h2 id="multiplayer-title">اتاق آنلاین خودت را بساز</h2>
+            <p>با دوستانت در یک شهر مشترک رانندگی کن؛ میزبان تنظیمات ترافیک و پلیس را انتخاب می‌کند.</p>
+          </div>
+          <button id="online-close-button" class="race-close-button" type="button" aria-label="بستن اتاق آنلاین">×</button>
+        </header>
+
+        <div class="multiplayer-form-grid">
+          <label class="online-field"><span>نشانی سرور WebSocket</span><input id="online-server-url" type="url" inputmode="url" placeholder="wss://your-server.onrender.com" autocomplete="url"></label>
+          <label class="online-field"><span>نام بازیکن</span><input id="online-player-name" type="text" maxlength="18" placeholder="مثلاً رانندهٔ شهر" autocomplete="nickname"></label>
+        </div>
+
+        <div id="online-actions" class="online-actions">
+          <button id="online-create-button" class="primary-button" type="button">＋ ساخت اتاق جدید</button>
+          <div class="online-join-row">
+            <input id="online-room-code-input" type="text" maxlength="6" placeholder="کد ۶ رقمی اتاق" aria-label="کد اتاق">
+            <button id="online-join-button" class="ghost-button" type="button">ورود به اتاق</button>
+          </div>
+        </div>
+
+        <div class="online-settings">
+          <div class="online-section-heading"><strong>شخصی‌سازی نقشه</strong><small>تنظیمات اولیهٔ اتاق؛ بعد از ساخت، فقط میزبان می‌تواند تغییرشان دهد.</small></div>
+          <div class="online-settings-grid">
+            <label class="online-toggle"><span><b>حضور پلیس</b><small>گشت و امکان شروع تعقیب</small></span><input id="online-police" type="checkbox" checked></label>
+            <label class="online-field"><span>تعداد خودروهای شهر</span><select id="online-traffic"><option value="none">بدون ترافیک</option><option value="light">کم</option><option value="normal" selected>معمولی</option><option value="heavy">زیاد</option></select></label>
+            <label class="online-field"><span>زمان محیط</span><select id="online-time"><option value="day" selected>روز</option><option value="sunset">غروب</option><option value="night">شب</option></select></label>
+            <label class="online-field"><span>حداکثر بازیکن</span><select id="online-max-players"><option value="2">۲ نفر</option><option value="3">۳ نفر</option><option value="4">۴ نفر</option><option value="5">۵ نفر</option><option value="6">۶ نفر</option><option value="7">۷ نفر</option><option value="8" selected>۸ نفر</option></select></label>
+          </div>
+          <button id="online-apply-settings" class="ghost-button online-apply-button" type="button">اعمال تنظیمات نقشه برای همه</button>
+        </div>
+
+        <div id="online-room-panel" class="online-room-panel" hidden>
+          <div class="online-room-code-card"><div><small>کد اتاق برای دعوت دوستان</small><strong id="online-room-code">------</strong></div><button id="online-copy-code" class="ghost-button" type="button">کپی کد</button></div>
+          <div class="online-room-meta"><strong id="online-player-count">۱ / ۸ بازیکن</strong><span id="online-host-note">تو میزبان اتاقی.</span></div>
+          <ul id="online-player-list" class="online-player-list"></ul>
+          <button id="online-leave-button" class="online-leave-button" type="button">خروج از اتاق</button>
+        </div>
+
+        <div id="online-status" class="online-status" role="status" aria-live="polite">برای بازی آنلاین باید سرور WebSocket خودت را راه‌اندازی کنی.</div>
+        <div class="multiplayer-footnote">برای انتشار روی GitHub Pages، سرور اتاق باید جداگانه آنلاین باشد. نشانی عمومی سرور را اینجا وارد کن؛ در اتصال عمومی از wss:// استفاده کن.</div>
+      </div>
+    </section>
+
+    <div id="error-message" class="error-message hidden">
+      <strong>بازی بارگذاری نشد</strong>
+      <span id="error-details">این نسخه فقط سه‌بعدی است و برای دریافت موتور Three.js به اتصال اینترنت نیاز دارد.</span>
+      <button onclick="location.reload()" class="ghost-button">تلاش دوباره</button>
+    </div>
+  </main>
+  <script src="audio-manager.js?v=1.3.5-capsule-controls-police-ai" defer></script>
+  <script src="bootstrap.js?v=1.3.5-capsule-controls-police-ai" defer></script>
+</body>
+</html>
